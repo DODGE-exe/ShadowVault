@@ -1,0 +1,5 @@
+<resources>
+    <string name="label_calc">Hesap Makinesi</string>
+    <string name="label_notes">Notlar</string>
+    <string name="label_clock">Saat</string>
+</resources>

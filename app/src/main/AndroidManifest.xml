@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Yalnızca izole web uygulamaları için. Depolama izni GEREKMEZ: dosyalar SAF ile seçilir. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".ShadowVaultApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@drawable/ic_calc"
+        android:label="@string/label_calc"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ShadowVault">
+
+        <!-- Gerçek giriş noktası: doğrudan export EDİLMEZ, yalnızca alias'lar üzerinden açılır. -->
+        <activity
+            android:name=".feature.calculator.CalculatorActivity"
+            android:exported="false"
+            android:launchMode="singleTask" />
+
+        <!-- Kamuflaj alias'ları: aynı anda yalnızca biri enabled olur (AliasSwitcher). -->
+        <activity-alias
+            android:name=".alias.CalculatorAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_calc"
+            android:label="@string/label_calc"
+            android:targetActivity=".feature.calculator.CalculatorActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".alias.NotesAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_notes"
+            android:label="@string/label_notes"
+            android:targetActivity=".feature.calculator.CalculatorActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".alias.ClockAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_clock"
+            android:label="@string/label_clock"
+            android:targetActivity=".feature.calculator.CalculatorActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity android:name=".feature.vault.VaultActivity" android:exported="false" />
+        <activity android:name=".feature.sandbox.WebSandboxActivity" android:exported="false" />
+    </application>
+</manifest>
